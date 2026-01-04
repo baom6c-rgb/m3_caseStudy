@@ -1,0 +1,272 @@
+:root {
+    --navbar-bg-start: #1c1f26;
+    --navbar-bg-end: #2b2f38;
+    --overlay-opacity: 0.75;
+    --table-bg-opacity: 0.45;
+    --card-bg-opacity: 0.4;
+    --text-dark: #222;
+    --text-light: #ffffff;
+    --text-muted: #cccccc;
+    --accent-color: #0d6efd;
+    --green-bright: #00ff88;
+    --red-bright: #ff3333;
+}
+
+/* ===== RESET & GLOBAL ===== */
+body {
+    margin: 0;
+    font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    min-height: 100vh;
+    color: var(--text-light);
+    background: url("images/bg.jpg") no-repeat center center fixed;
+    background-size: cover;
+    position: relative;
+    animation: fadeInBody 1s ease-out;
+}
+
+/* Nền phủ tối giúp nổi chữ */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, var(--overlay-opacity));
+    z-index: 0;
+}
+
+/* Giữ phần nội dung nổi trên nền */
+.container, .table-container, .card, .content, nav {
+    position: relative;
+    z-index: 1;
+}
+
+/* ===== FADE-IN ANIMATION ===== */
+@keyframes fadeInBody {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== NAVBAR ===== */
+.site-navbar {
+    background: linear-gradient(90deg, var(--navbar-bg-start), var(--navbar-bg-end));
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.4);
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.site-navbar .navbar-brand {
+    color: #fff !important;
+    font-weight: 600;
+    font-size: 1.3rem;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+}
+
+.site-navbar .nav-link {
+    color: var(--text-muted) !important;
+    margin: 0 10px;
+    border-radius: 6px;
+    transition: all 0.25s ease-in-out;
+    font-weight: 500;
+}
+
+.site-navbar .nav-link:hover {
+    color: #fff !important;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.site-navbar .nav-link.active {
+    background: var(--accent-color);
+    color: #fff !important;
+    box-shadow: 0 3px 10px rgba(13, 110, 253, 0.4);
+}
+
+/* ===== MAIN WRAPPER ===== */
+main, .table-container, .card {
+    background: rgba(255, 255, 255, var(--card-bg-opacity));
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+    margin-bottom: 2rem;
+    animation: fadeInCard 0.8s ease-out;
+}
+
+@keyframes fadeInCard {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== TABLE STYLING ===== */
+.table {
+    background: rgba(255, 255, 255, var(--table-bg-opacity));
+    backdrop-filter: blur(8px);
+    color: var(--text-dark);
+    border-collapse: separate;
+    border-spacing: 0;
+    border-radius: 10px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.table thead th {
+    background: rgba(255, 255, 255, 0.9);
+    color: var(--text-dark);
+    font-weight: 700;
+    border-bottom: 2px solid rgba(0, 0, 0, 0.1);
+    text-align: center;
+    padding: 12px;
+}
+
+.table tbody td {
+    color: var(--text-dark);
+    font-weight: 500;
+    padding: 10px 14px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.table tbody tr:hover {
+    background: rgba(255, 255, 255, 0.75);
+    transition: all 0.3s ease;
+}
+
+/* ===== BUTTONS ===== */
+.btn {
+    border: none;
+    font-weight: 600;
+    transition: all 0.25s ease;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
+}
+
+.btn-sm {
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.btn-info { background: #17a2b8; color: #fff; }
+.btn-warning { background: #ffc107; color: #111; }
+.btn-danger { background: #dc3545; color: #fff; }
+.btn-success { background: #198754; color: #fff; }
+
+.btn:hover {
+    transform: translateY(-2px);
+    opacity: 0.9;
+}
+
+/* ===== DASHBOARD / STATS ===== */
+.stats-card {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(20px);
+    border-radius: 16px;
+    padding: 24px;
+    color: var(--text-light);
+    font-weight: 600;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s ease;
+    animation: fadeInCard 0.8s ease-out;
+}
+
+.stats-card:hover {
+    background: rgba(255, 255, 255, 0.25);
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+}
+
+.stats-card h3,
+.stats-card p,
+.stats-card span {
+    color: var(--text-light);
+    font-weight: 700;
+}
+
+/* TRẠNG THÁI: CÒN / HẾT / QUÁ HẠN */
+.status-con {
+    color: var(--green-bright);
+    font-weight: 800;
+}
+
+.status-het,
+.status-quahan {
+    color: var(--red-bright);
+    font-weight: 800;
+}
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar {
+    width: 10px;
+}
+::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 5px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.35);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+    .site-navbar { padding: 10px 0; }
+    .table-container { padding: 10px; }
+    .stats-card { margin-bottom: 1rem; }
+}
+
+/* ===== CHỈNH MÀU CHỮ TRANG THỐNG KÊ ===== */
+.container .card {
+    background: rgba(255, 255, 255, 0.15) !important;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 14px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+    color: #ffffff !important;
+}
+
+/* Tất cả chữ bên trong card đều màu trắng rõ */
+.container .card h5,
+.container .card h6,
+.container .card p {
+    color: #ffffff !important;
+    font-weight: 600;
+}
+
+/* Làm đậm và rõ hơn phần số liệu */
+.container .card p.fw-bold {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: #ffffff !important;
+}
+
+/* Giữ màu xanh và đỏ cho trạng thái */
+.container .card .text-success {
+    color: #00ff88 !important;
+    font-weight: 700;
+}
+
+.container .card .text-danger {
+    color: #ff3333 !important;
+    font-weight: 700;
+}
+/* ===== PHẦN MÔ TẢ SÁCH TRONG TRANG CHI TIẾT ===== */
+.book-description {
+    color: #ffffff !important;           /* Toàn bộ chữ trắng rõ */
+    font-weight: 500;
+}
+
+.book-description span,
+.book-description p,
+.book-description i {
+    color: #ffffff !important;           /* Bắt buộc mô tả hiển thị trắng */
+}
+
+/* Nếu có link trong mô tả */
+.book-description a {
+    color: #aad4ff !important;           /* Xanh nhẹ */
+    text-decoration: none;
+}
+
+.book-description a:hover {
+    color: #66b2ff !important;
+    text-decoration: underline;
+}
